@@ -17,7 +17,6 @@ module CapyffeeShop
         description :string, :required
         unit_price :integer, :required
         stock :integer, :required
-
       end
 
       primary_key :id
@@ -43,12 +42,15 @@ module CapyffeeShop
       end
     end
 
-    class ListCapyffees < Foobara::Command
-      
+    class FindCapyffee < Foobara::Command
+      inputs do
+        id Capyffee.primary_key_type, :required
+      end
+
       result Capyffee
 
       def execute
-        list_capyffees
+        find_capyffee
 
         capyffee
       end
@@ -57,8 +59,46 @@ module CapyffeeShop
 
       attr_accessor :capyffee
 
+      def find_capyffee
+        self.capyffee = Capyffee.load(id)
+      end
+    end
+
+    class ListCapyffees < Foobara::Command
+      result [Capyffee]
+
+      def execute
+        list_capyffees
+
+        capyffees
+      end
+
+      private
+
+      attr_accessor :capyffees
+
       def list_capyffees
-        self.capyffee = Capyffee.load_many
+        self.capyffees = Capyffee.all
+      end
+    end
+
+    class DestroyCapyffee < Foobara::Command
+      inputs do
+        id Capyffee.primary_key_type, :required
+      end
+
+      result Capyffee
+
+      def execute
+        destroy_capyffee
+
+        capyffee
+      end
+
+      attr_accessor :capyffee
+
+      def destroy_capyffee
+        self.capyffee = Capyffee.load(id).hard_delete!
       end
     end
   end
