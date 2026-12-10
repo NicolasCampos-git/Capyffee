@@ -89,10 +89,11 @@ module CapyffeeShop
 
       result Capyffee
 
+      # rubocop:disable-next Naming/PredicateMethod
       def execute
         destroy_capyffee
 
-        capyffee
+        true
       end
 
       attr_accessor :capyffee
